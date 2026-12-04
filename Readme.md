@@ -6,6 +6,18 @@ A project and task management web app.
 - **Backend:** Java 17, Spring Boot 3.3, Spring Security (JWT), Spring Data JPA
 - **Database:** MySQL 8, schema managed by Flyway
 
+## Contents
+
+- [Roles](#roles)
+- [Run with Docker](#run-with-docker)
+- [Run for development](#run-for-development)
+- [Environment variables](#environment-variables)
+- [Tests](#tests)
+- [API](#api)
+- [Security notes](#security-notes)
+- [Troubleshooting](#troubleshooting)
+- [Project layout](#project-layout)
+
 ## Roles
 
 | Role | What they can do |
@@ -124,6 +136,14 @@ Errors look like `{ "timestamp", "status", "error", "message", "path", "fieldErr
 - Access is enforced on the server for every request. Hidden buttons in the UI are only a convenience.
 - The token is kept in the browser's `localStorage`, so a cross-site scripting flaw would expose it. User text is rendered as plain text to avoid that.
 - Set a strong `JWT_SECRET` and Admin password before any real use.
+
+## Troubleshooting
+
+- **Compose stops with "Set JWT_SECRET in .env":** a required value is missing. Copy `.env.example` to `.env` and replace every `CHANGE-ME`.
+- **Backend fails with a JWT key error:** `JWT_SECRET` must be Base64 and decode to at least 32 bytes. Generate one with `openssl rand -base64 48`.
+- **Browser shows a CORS error in development:** add the frontend address to `CORS_ALLOWED_ORIGINS`.
+- **Backend cannot connect to MySQL:** check `DB_HOST`, `DB_USER` and `DB_PASSWORD`, and confirm the database from the setup step exists.
+- **Sign-in fails for the first Admin:** the Admin is created only on first start. Use the `ADMIN_INITIAL_*` values that were set then.
 
 ## Project layout
 
