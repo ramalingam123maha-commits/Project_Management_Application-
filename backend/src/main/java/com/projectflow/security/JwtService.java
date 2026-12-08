@@ -22,7 +22,7 @@ public class JwtService {
     private final long expirationMs;
 
     public JwtService(
-            @Value("${app.jwt.secret:dGhpcy1pcy1hLXZlcnktc2VjdXJlLTI1Ni1iaXQtc2VjcmV0LWZvci1kZXYtZW52aXJvbm1lbnQtb25seSE=}") String secret,
+            @Value("${app.jwt.secret}") String secret,
             @Value("${app.jwt.expiration-ms:86400000}") long expirationMs) {
         this.signingKey = buildKey(secret);
         this.expirationMs = expirationMs;
@@ -40,9 +40,7 @@ public class JwtService {
         }
 
         if (keyBytes.length < 32) {
-            byte[] padded = new byte[32];
-            System.arraycopy(keyBytes, 0, padded, 0, Math.min(keyBytes.length, 32));
-            keyBytes = padded;
+            throw new IllegalStateException("app.jwt.secret must be at least 32 bytes");
         }
 
         return Keys.hmacShaKeyFor(keyBytes);

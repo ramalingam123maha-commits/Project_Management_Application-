@@ -28,7 +28,7 @@ public class AdminSeeder implements CommandLineRunner {
             PasswordEncoder passwordEncoder,
             @Value("${app.admin.initial-name:System Administrator}") String initialName,
             @Value("${app.admin.initial-email:admin@projectflow.local}") String initialEmail,
-            @Value("${app.admin.initial-password:Admin@123456}") String initialPassword) {
+            @Value("${app.admin.initial-password}") String initialPassword) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.initialName = initialName;
