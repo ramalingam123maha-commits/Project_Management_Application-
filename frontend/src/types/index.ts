@@ -70,7 +70,7 @@ export interface TaskInput {
 export interface TaskComment {
   id: number;
   taskId: number;
-  author: User;
+  author: User | null;
   content: string;
   createdAt: string;
 }
@@ -92,4 +92,32 @@ export interface ApiError {
   message: string;
   path: string;
   fieldErrors?: Record<string, string>;
+}
+
+export const GIT_PROVIDERS = ['GITHUB', 'GITLAB', 'GITEA', 'BITBUCKET'] as const;
+export type GitProvider = (typeof GIT_PROVIDERS)[number];
+
+export interface Integration {
+  provider: GitProvider;
+  enabled: boolean;
+  taskKeyPrefix: string;
+  onOpen: boolean;
+  onMerge: boolean;
+  onClose: boolean;
+  webhookPath: string;
+  /** Only present right after creation or rotation. */
+  secret: string | null;
+  createdAt: string;
+}
+
+export type IntegrationInput = Pick<Integration, 'enabled' | 'taskKeyPrefix' | 'onOpen' | 'onMerge' | 'onClose'>;
+
+export interface PullRequestLink {
+  provider: GitProvider;
+  repo: string;
+  number: number;
+  url: string;
+  title: string;
+  state: 'OPEN' | 'MERGED' | 'CLOSED';
+  lastEventAt: string;
 }

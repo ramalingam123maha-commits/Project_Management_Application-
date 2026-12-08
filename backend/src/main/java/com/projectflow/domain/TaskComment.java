@@ -16,8 +16,9 @@ public class TaskComment {
     @JoinColumn(name = "task_id", nullable = false)
     private Task task;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "author_id", nullable = false)
+    /** Null for comments written by automation (e.g. pull request events). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id")
     private User author;
 
     @Column(name = "content", nullable = false, columnDefinition = "TEXT")

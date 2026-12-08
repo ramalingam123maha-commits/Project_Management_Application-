@@ -9,6 +9,8 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.H2Dialect
 app:
+  webhooks:
+    secret-key: dGVzdC1vbmx5LXdlYmhvb2sta2V5LTMyLWJ5dGVzISE=
   admin:
     initial-email: admin@projectflow.local
     initial-password: Admin@123456

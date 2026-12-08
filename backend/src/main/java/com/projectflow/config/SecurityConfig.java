@@ -63,6 +63,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Public authentication endpoints
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
+                        // Git provider webhooks: authenticated by signature/token in WebhookController
+                        .requestMatchers(HttpMethod.POST, "/api/webhooks/*/*").permitAll()
                         // Public OPTIONS for CORS pre-flight
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         // All other /api/** endpoints require authentication

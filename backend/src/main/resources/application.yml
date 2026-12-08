@@ -45,6 +45,10 @@ app:
     # 256-bit secret string (HS256 requires >= 32 bytes)
     secret: ${JWT_SECRET:dGhpcy1pcy1hLXZlcnktc2VjdXJlLTI1Ni1iaXQtc2VjcmV0LWZvci1kZXYtZW52aXJvbm1lbnQtb25seSE=}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
+  webhooks:
+    # base64 of exactly 32 bytes (AES-256) used to encrypt webhook secrets at rest
+    secret-key: ${WEBHOOK_SECRET_KEY}
+    max-body-bytes: ${WEBHOOK_MAX_BODY_BYTES:1048576}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
   admin:
