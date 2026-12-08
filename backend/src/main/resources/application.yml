@@ -42,12 +42,12 @@ spring:
 # Application-specific security and operational settings
 app:
   jwt:
-    # 256-bit secret string (HS256 requires >= 32 bytes)
-    secret: ${JWT_SECRET:dGhpcy1pcy1hLXZlcnktc2VjdXJlLTI1Ni1iaXQtc2VjcmV0LWZvci1kZXYtZW52aXJvbm1lbnQtb25seSE=}
+    # Required: base64 key of at least 32 bytes (HS256). No default on purpose.
+    secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
   admin:
     initial-name: ${ADMIN_INITIAL_NAME:System Administrator}
     initial-email: ${ADMIN_INITIAL_EMAIL:admin@projectflow.local}
-    initial-password: ${ADMIN_INITIAL_PASSWORD:Admin@123456}
+    initial-password: ${ADMIN_INITIAL_PASSWORD}

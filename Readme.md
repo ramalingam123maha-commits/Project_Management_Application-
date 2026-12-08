@@ -68,10 +68,10 @@ Backend:
 |---|---|---|
 | `DB_HOST`, `DB_PORT`, `DB_NAME` | `localhost`, `3306`, `projectflow` | Database location |
 | `DB_USER`, `DB_PASSWORD` | `projectflow`, `projectflow` | Database login |
-| `JWT_SECRET` | development-only value | Base64 signing key, at least 32 bytes. **Always set your own outside development.** |
+| `JWT_SECRET` | none (required) | Base64 signing key, at least 32 bytes. The app will not start without it. |
 | `JWT_EXPIRATION_MS` | `86400000` (24 h) | Token lifetime |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | Browser origins allowed to call the API |
-| `ADMIN_INITIAL_NAME`, `ADMIN_INITIAL_EMAIL`, `ADMIN_INITIAL_PASSWORD` | see above | First Admin account |
+| `ADMIN_INITIAL_NAME`, `ADMIN_INITIAL_EMAIL`, `ADMIN_INITIAL_PASSWORD` | name and email have defaults; password is required | First Admin account |
 
 Frontend: `VITE_API_URL` (build time). The Docker image sets it empty so the browser calls `/api` on the same address and nginx forwards it.
 

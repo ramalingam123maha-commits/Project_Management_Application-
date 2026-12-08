@@ -9,6 +9,8 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.H2Dialect
 app:
+  jwt:
+    secret: dGVzdC1vbmx5LXNlY3JldC1rZXktbm90LWZvci1wcm9kdWN0aW9uLXVzZQ==
   admin:
     initial-email: admin@projectflow.local
     initial-password: Admin@123456
