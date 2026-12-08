@@ -12,7 +12,7 @@ import java.util.List;
 public interface TaskCommentRepository extends JpaRepository<TaskComment, Long> {
 
     @Query("SELECT tc FROM TaskComment tc " +
-           "JOIN FETCH tc.author " +
+           "LEFT JOIN FETCH tc.author " +
            "WHERE tc.task.id = :taskId " +
            "ORDER BY tc.createdAt ASC")
     List<TaskComment> findAllByTaskIdWithAuthor(@Param("taskId") Long taskId);

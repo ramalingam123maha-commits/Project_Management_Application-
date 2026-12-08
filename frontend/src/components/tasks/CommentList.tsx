@@ -57,12 +57,12 @@ export default function CommentList({ taskId, canModerate }: Props) {
         {comments.data?.map((c) => (
           <li key={c.id} className="rounded-md bg-slate-50 p-3 text-sm">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-medium text-slate-900">{c.author.name}</span>
+              <span className="font-medium text-slate-900">{c.author?.name ?? 'Automation'}</span>
               <span className="text-xs text-slate-500">{new Date(c.createdAt).toLocaleString()}</span>
             </div>
             {/* Rendered as text, never as HTML, so comment content cannot inject markup. */}
             <p className="mt-1 whitespace-pre-wrap break-words text-slate-700">{c.content}</p>
-            {(c.author.id === user?.id || canModerate) && (
+            {(c.author?.id === user?.id || canModerate) && (
               <button
                 type="button"
                 onClick={() => remove.mutate(c.id)}

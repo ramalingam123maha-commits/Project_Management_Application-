@@ -57,3 +57,9 @@ Format: **ID – Title** · Status · Decision · Reason · Alternatives conside
 | D-050 | Exposed ports | Accepted | Only the frontend port is published; MySQL and the backend are reachable only inside the compose network | Smaller attack surface | Publishing 3306 and 8080 |
 | D-051 | Readme honesty about Docker | Accepted | The Readme says the Docker setup is untested | It was written without Docker available; readers should know | Leave the claim out |
 | D-052 | How final verification was done | Accepted | Ran the real backend on H2 (MySQL mode) and exercised it over HTTP, plus served the production frontend build | MySQL, Docker and a browser are not available in the sandbox; this is the closest honest check | Claiming the full stack was verified |
+| D-053 | Webhook endpoint | Accepted | `POST /api/webhooks/{provider}/{projectId}`, public but verified by a per-project secret | Each project enables providers on its own; unknown or disabled gives 404 | One global endpoint |
+| D-054 | Task matching | Accepted | `PF-<id>` (prefix configurable) in PR title, branch or body, only tasks of the webhook's project | No schema change on tasks; no cross-project writes | A task key column |
+| D-055 | Status rules | Accepted | Opened/reopened/ready → In review, merged → Done, closed unmerged → In progress (only from In review), Done never moves back; three toggles | Predictable and safe | Custom mapping |
+| D-056 | Webhook secrets | Accepted | Generated randomly, stored AES-GCM encrypted with `WEBHOOK_SECRET_KEY` (no default), shown once | Matches D-049; a DB leak does not reveal secrets | Hashing (cannot verify HMAC) |
+| D-057 | Automation comments | Accepted | `task_comments.author_id` is nullable; null means automation | Simpler than a fake user | Seeded Automation user |
+| D-058 | Bitbucket scope | Accepted | Bitbucket Cloud only | Server/Data Center use different payloads | Support both |

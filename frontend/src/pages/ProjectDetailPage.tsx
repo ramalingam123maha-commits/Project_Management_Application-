@@ -11,6 +11,7 @@ import ErrorAlert from '../components/common/ErrorAlert';
 import ProjectForm from '../components/projects/ProjectForm';
 import MemberList from '../components/projects/MemberList';
 import AddMemberForm from '../components/projects/AddMemberForm';
+import IntegrationsPanel from '../components/projects/IntegrationsPanel';
 import ProjectTasks from '../components/tasks/ProjectTasks';
 import { formatDate, projectStatusLabel } from '../utils/labels';
 import { parseError, type ParsedError } from '../utils/errors';
@@ -101,6 +102,8 @@ export default function ProjectDetailPage() {
       </section>
 
       <ProjectTasks project={p} members={members.data ?? []} />
+
+      {manage && <IntegrationsPanel projectId={id} />}
 
       {editing && (
         <Modal title="Edit project" onClose={() => setEditing(false)}>

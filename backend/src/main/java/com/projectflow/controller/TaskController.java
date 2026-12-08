@@ -6,8 +6,10 @@ import com.projectflow.dto.task.CommentResponse;
 import com.projectflow.dto.task.TaskRequest;
 import com.projectflow.dto.task.TaskResponse;
 import com.projectflow.dto.task.TaskStatusRequest;
+import com.projectflow.dto.integration.PullRequestLinkResponse;
 import com.projectflow.security.UserPrincipal;
 import com.projectflow.service.CommentService;
+import com.projectflow.service.PullRequestAutomationService;
 import com.projectflow.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -32,10 +34,19 @@ public class TaskController {
 
     private final TaskService taskService;
     private final CommentService commentService;
+    private final PullRequestAutomationService pullRequestService;
 
-    public TaskController(TaskService taskService, CommentService commentService) {
+    public TaskController(TaskService taskService, CommentService commentService,
+                          PullRequestAutomationService pullRequestService) {
         this.taskService = taskService;
         this.commentService = commentService;
+        this.pullRequestService = pullRequestService;
+    }
+
+    @GetMapping("/tasks/{taskId}/pull-requests")
+    public List<PullRequestLinkResponse> pullRequests(@PathVariable Long taskId,
+                                                      @AuthenticationPrincipal UserPrincipal principal) {
+        return pullRequestService.listForTask(taskId, principal);
     }
 
     @PostMapping("/projects/{projectId}/tasks")

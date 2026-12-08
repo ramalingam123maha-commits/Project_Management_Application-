@@ -11,6 +11,7 @@ import Spinner from '../components/common/Spinner';
 import ErrorAlert from '../components/common/ErrorAlert';
 import TaskForm from '../components/tasks/TaskForm';
 import CommentList from '../components/tasks/CommentList';
+import PullRequestList from '../components/tasks/PullRequestList';
 import { TASK_STATUSES, type TaskStatus } from '../types';
 import type { TaskValues } from '../validation/schemas';
 import { formatDate, isOverdue, priorityLabel, statusLabel } from '../utils/labels';
@@ -162,6 +163,8 @@ export default function TaskDetailPage() {
       </dl>
 
       {t.description && <p className="whitespace-pre-wrap break-words text-sm text-slate-700">{t.description}</p>}
+
+      <PullRequestList taskId={id} />
 
       <section aria-labelledby="comments-heading" className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <h2 id="comments-heading" className="mb-3 text-sm font-semibold text-slate-700">
